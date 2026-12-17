@@ -1,0 +1,420 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+	:root {
+		--brand-cyan: #15a3c7;
+		--brand-cyan-hover: #118dad;
+		--brand-cyan-soft: #e0f5fa;
+		--brand-cyan-tint: #cff1fa;
+		--brand-twilight: #16204a;
+	}
+
+	html {
+		font-family:
+			'Inter',
+			-apple-system,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			Roboto,
+			sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		background-color: #f8fafc;
+		color: #0f172a;
+		overflow-x: clip;
+		transition:
+			background-color 0.25s ease,
+			color 0.25s ease;
+	}
+
+	html.dark {
+		background-color: #090b10;
+		color: #f1f5f9;
+		color-scheme: dark;
+	}
+
+	body {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		overflow-x: clip;
+	}
+
+	/* Poppins + Inter pairing: Poppins for headings & display brand marks, Inter for body copy */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	.font-display {
+		font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+	}
+
+	h1 {
+		letter-spacing: -0.025em;
+	}
+
+	h2,
+	h3 {
+		letter-spacing: -0.015em;
+	}
+}
+
+/* Clean page surface (grid background removed) */
+.bg-page-surface {
+	background-color: #f8fafc;
+}
+
+.dark .bg-page-surface {
+	background-color: #090b10;
+}
+
+/* Subtle twilight atmospheric strip for inner pages to flow from the Hero */
+.bg-twilight-banner {
+	background-image:
+		linear-gradient(
+			135deg,
+			rgba(15, 23, 56, 0.86) 0%,
+			rgba(35, 34, 88, 0.74) 52%,
+			rgba(196, 102, 140, 0.44) 100%
+		),
+		url('../lib/assets/images/Dreamy Stargazing Meadow Journal.png');
+	background-size: cover;
+	background-position: center 38%;
+}
+
+/* Elevated component shadow utility */
+.card-shadow {
+	box-shadow:
+		0 10px 26px -8px rgba(15, 23, 42, 0.1),
+		0 4px 10px -3px rgba(15, 23, 42, 0.05);
+}
+
+.dark .card-shadow {
+	box-shadow:
+		0 12px 30px -8px rgba(0, 0, 0, 0.55),
+		0 4px 12px -3px rgba(0, 0, 0, 0.35);
+}
+
+/* Micro-animations & interactive transitions */
+@keyframes fadeSlideUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-slide-up {
+	animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shootingStar {
+	0% {
+		opacity: 0;
+		transform: rotate(24deg) translate3d(0, 0, 0) scaleX(0.45);
+	}
+	2% {
+		opacity: 1;
+		transform: rotate(24deg) translate3d(40px, 0, 0) scaleX(1);
+	}
+	11% {
+		opacity: 0.95;
+		transform: rotate(24deg) translate3d(320px, 0, 0) scaleX(1.05);
+	}
+	14% {
+		opacity: 0;
+		transform: rotate(24deg) translate3d(410px, 0, 0) scaleX(0.6);
+	}
+	100% {
+		opacity: 0;
+		transform: rotate(24deg) translate3d(410px, 0, 0) scaleX(0.6);
+	}
+}
+
+.shooting-star {
+	opacity: 0;
+	will-change: transform, opacity;
+	animation: shootingStar 12s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shooting-star {
+		display: none;
+		animation: none;
+	}
+}
+
+.btn-micro {
+	transition:
+		transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.2s ease,
+		background-color 0.18s ease,
+		border-color 0.18s ease,
+		color 0.18s ease;
+}
+
+.btn-micro:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+
+.btn-micro:active:not(:disabled) {
+	transform: translateY(0) scale(0.975);
+}
+
+.card-hover {
+	box-shadow:
+		0 10px 26px -8px rgba(15, 23, 42, 0.1),
+		0 4px 10px -3px rgba(15, 23, 42, 0.05);
+	transition:
+		transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+		box-shadow 0.25s ease,
+		border-color 0.25s ease;
+}
+
+.dark .card-hover {
+	box-shadow:
+		0 12px 30px -8px rgba(0, 0, 0, 0.55),
+		0 4px 12px -3px rgba(0, 0, 0, 0.35);
+}
+
+.card-hover:hover {
+	transform: translateY(-4px);
+	box-shadow:
+		0 20px 38px -10px rgba(15, 23, 42, 0.16),
+		0 6px 16px -4px rgba(21, 163, 199, 0.16);
+	border-color: #7dd3fc;
+}
+
+.dark .card-hover:hover {
+	box-shadow:
+		0 20px 42px -10px rgba(0, 0, 0, 0.72),
+		0 6px 18px -4px rgba(21, 163, 199, 0.25);
+	border-color: #38bdf8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* Handwritten reading mode for Insights articles */
+.font-handwritten-article {
+	font-family: 'Patrick Hand', cursive, sans-serif;
+}
+
+.font-handwritten-article h1,
+.font-handwritten-article h2,
+.font-handwritten-article h3,
+.font-handwritten-article .colab-prose h2,
+.font-handwritten-article .colab-prose h3 {
+	font-family: 'Caveat', 'Patrick Hand', cursive, sans-serif;
+	letter-spacing: 0.005em;
+}
+
+.font-handwritten-article h1 {
+	font-size: 2.35rem;
+	line-height: 1.15;
+}
+
+@media (min-width: 640px) {
+	.font-handwritten-article h1 {
+		font-size: 2.85rem;
+	}
+}
+
+.font-handwritten-article .colab-prose h2 {
+	font-size: 1.85rem;
+}
+
+.font-handwritten-article .colab-prose h3 {
+	font-size: 1.45rem;
+}
+
+.font-handwritten-article .colab-prose p,
+.font-handwritten-article .colab-prose li,
+.font-handwritten-article .colab-prose blockquote {
+	font-size: 1.18rem;
+	line-height: 1.72;
+}
+
+.font-handwritten-article .article-summary {
+	font-size: 1.25rem;
+	line-height: 1.6;
+}
+
+/* Editor.js clean customization & dark mode support */
+.colab-editorjs .codex-editor {
+	font-family: inherit;
+}
+
+.colab-editorjs .codex-editor__redactor {
+	padding-bottom: 100px !important;
+}
+
+.colab-editorjs .ce-block__content,
+.colab-editorjs .ce-toolbar__content {
+	max-width: 100%;
+	margin: 0;
+}
+
+@media (min-width: 640px) {
+	.colab-editorjs .ce-block__content,
+	.colab-editorjs .ce-toolbar__content {
+		padding-left: 28px;
+	}
+}
+
+.colab-editorjs .ce-header {
+	font-family: 'Poppins', 'Inter', sans-serif;
+	font-weight: 700;
+	color: #0f172a;
+	padding: 0.45em 0 0.2em;
+}
+
+.dark .colab-editorjs .ce-header {
+	color: #f8fafc;
+}
+
+.colab-editorjs h1.ce-header {
+	font-size: 1.65rem;
+}
+.colab-editorjs h2.ce-header {
+	font-size: 1.35rem;
+}
+.colab-editorjs h3.ce-header {
+	font-size: 1.125rem;
+}
+
+.colab-editorjs .ce-paragraph {
+	font-size: 0.96rem;
+	line-height: 1.75;
+	color: #334155;
+}
+
+.dark .colab-editorjs .ce-paragraph,
+.dark .colab-editorjs .cdx-list__item {
+	color: #cbd5e1;
+}
+
+.colab-editorjs .ce-toolbar__plus,
+.colab-editorjs .ce-toolbar__settings-btn {
+	color: #64748b;
+	border-radius: 0.5rem;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dark .colab-editorjs .ce-toolbar__plus,
+.dark .colab-editorjs .ce-toolbar__settings-btn {
+	color: #94a3b8;
+}
+
+.colab-editorjs .ce-toolbar__plus:hover,
+.colab-editorjs .ce-toolbar__settings-btn:hover {
+	background-color: #e0f5fa;
+	color: #15a3c7;
+}
+
+.dark .colab-editorjs .ce-toolbar__plus:hover,
+.dark .colab-editorjs .ce-toolbar__settings-btn:hover {
+	background-color: rgba(21, 163, 199, 0.2);
+	color: #7ce0fa;
+}
+
+.colab-editorjs .ce-code__textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.875rem;
+	background-color: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.625rem;
+	color: #0f172a;
+}
+
+.dark .colab-editorjs .ce-code__textarea {
+	background-color: #0f172a;
+	border-color: #334155;
+	color: #e2e8f0;
+}
+
+/* Article HTML typography polish & dark mode */
+.colab-prose {
+	overflow-wrap: break-word;
+}
+
+.colab-prose pre,
+.colab-prose table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.colab-prose h2 {
+	scroll-margin-top: 6rem;
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: #0f172a;
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
+	letter-spacing: -0.02em;
+}
+
+.colab-prose h3 {
+	scroll-margin-top: 6rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: #0f172a;
+	margin-top: 1.6rem;
+	margin-bottom: 0.5rem;
+}
+
+.dark .colab-prose h2,
+.dark .colab-prose h3 {
+	color: #f8fafc;
+}
+
+.colab-prose p {
+	color: #334155;
+	line-height: 1.75;
+	margin-bottom: 1.1rem;
+}
+
+.colab-prose ul,
+.colab-prose ol {
+	margin: 1rem 0 1.25rem 1.25rem;
+	color: #334155;
+}
+
+.colab-prose li {
+	margin-bottom: 0.4rem;
+	line-height: 1.65;
+}
+
+.dark .colab-prose p,
+.dark .colab-prose ul,
+.dark .colab-prose ol,
+.dark .colab-prose li {
+	color: #cbd5e1;
+}
+
+.colab-prose blockquote {
+	border-left: 3px solid #15a3c7;
+	background: #f8fafc;
+	padding: 0.75rem 1rem;
+	border-radius: 0 0.5rem 0.5rem 0;
+	color: #475569;
+}
+
+.dark .colab-prose blockquote {
+	background: #131926;
+	color: #94a3b8;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<style>
+			html {
+				background-color: #f8fafc;
+				color: #0f172a;
+			}
+			html.dark {
+				background-color: #090b10;
+				color: #f1f5f9;
+				color-scheme: dark;
+			}
+		</style>
+		<script>
+			(function () {
+				try {
+					var isDark = localStorage.getItem('colabnow_theme') === 'dark';
+					var root = document.documentElement;
+					root.classList.toggle('dark', isDark);
+					root.style.colorScheme = isDark ? 'dark' : 'light';
+				} catch (e) {}
+			})();
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&family=Poppins:wght@500;600;700;800;900&display=swap"
+			rel="stylesheet"
+		/>
+		<title>ColabNow IT — Enterprise IT Insights</title>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
